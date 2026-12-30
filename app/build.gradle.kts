@@ -42,6 +42,7 @@ dependencies {
     implementation(libs.firebase.common)
     implementation(libs.firebase.database)
     implementation(libs.material)
+    implementation(libs.play.services.maps)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

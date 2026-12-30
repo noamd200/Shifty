@@ -6,6 +6,7 @@ import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.Toast;
+import android.content.Intent;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -179,11 +180,14 @@ public class MainActivity extends AppCompatActivity {
                                             setButtonsEnabled(true);
                                             if (mgrSnap.exists()) {
                                                 Manager mgr = mgrSnap.getValue(Manager.class);
-                                                String name = (mgr != null && mgr.getUserName() != null) ? mgr.getUserName() : "Manager";
+                                                String name = (mgr != null && mgr.getUserName() != null && !mgr.getUserName().isEmpty())
+                                                        ? mgr.getUserName()
+                                                        : "Manager";
                                                 Toast.makeText(MainActivity.this,
                                                         "Logged in as Manager: " + name,
-                                                        Toast.LENGTH_LONG).show();
-                                                // TODO: Open Manager Dashboard Activity here
+                                                        Toast.LENGTH_SHORT).show();
+                                                openManagerActivity(name);
+
                                             } else {
                                                 Toast.makeText(MainActivity.this,
                                                         "Account authenticated, but profile data was not found.",
@@ -323,8 +327,10 @@ public class MainActivity extends AppCompatActivity {
         if (success) {
             Toast.makeText(MainActivity.this,
                     role + " account created for " + username + "!",
-                    Toast.LENGTH_LONG).show();
-            // TODO: Open Employee or Manager Dashboard Activity here
+                    Toast.LENGTH_SHORT).show();
+            if ("Manager".equalsIgnoreCase(role)) {
+                openManagerActivity(username);
+            }
         } else {
             Toast.makeText(MainActivity.this,
                     "Auth created, but failed to save profile details to database.",
@@ -359,5 +365,13 @@ public class MainActivity extends AppCompatActivity {
 
     private String getText(TextInputEditText editText) {
         return editText.getText() != null ? editText.getText().toString().trim() : "";
+    }
+
+
+    private void openManagerActivity(String managerName) {
+        Intent intent = new Intent(MainActivity.this, ManagerActivity.class);
+        intent.putExtra(ManagerActivity.EXTRA_MANAGER_NAME, managerName);
+        startActivity(intent);
+        finish();
     }
 }
